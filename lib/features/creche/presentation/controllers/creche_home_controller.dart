@@ -78,9 +78,11 @@ class HomeController extends StateNotifier<HomeState> {
 
     state = state.copyWith(
       selectedModule: module,
-      metrics: module == DashboardModule.creche ? _crecheMetrics : _medicalMetrics,
-      activities:
-          module == DashboardModule.creche ? _crecheActivities : _medicalActivities,
+      metrics:
+          module == DashboardModule.creche ? _crecheMetrics : _medicalMetrics,
+      activities: module == DashboardModule.creche
+          ? _crecheActivities
+          : _medicalActivities,
     );
   }
 
@@ -95,7 +97,10 @@ class HomeController extends StateNotifier<HomeState> {
       status: ActivityStatus.completed,
     );
 
-    final List<ActivityItem> updated = <ActivityItem>[newEntry, ...state.activities];
+    final List<ActivityItem> updated = <ActivityItem>[
+      newEntry,
+      ...state.activities
+    ];
     state = state.copyWith(activities: updated);
   }
 
@@ -156,6 +161,7 @@ class HomeController extends StateNotifier<HomeState> {
   ];
 }
 
-final homeControllerProvider = StateNotifierProvider<HomeController, HomeState>(
+final crecheHomeControllerProvider =
+    StateNotifierProvider<HomeController, HomeState>(
   (ref) => HomeController(),
 );

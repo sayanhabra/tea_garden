@@ -80,64 +80,64 @@ class LandingPage extends StatelessWidget {
                       AppText(
                         'Welcome to',
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(
-                              color: Colors.white.withOpacity(0.95),
-                              fontWeight: FontWeight.w800,
-                              fontSize: _spWelcome(),
-                              height: 1.2,
-                              shadows: const <Shadow>[
-                                Shadow(
-                                  color: Color(0x88000000),
-                                  blurRadius: 12,
-                                  offset: Offset(0, 2),
-                                ),
-                              ],
+                        style:
+                            Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: Colors.white.withOpacity(0.95),
+                          fontWeight: FontWeight.w800,
+                          fontSize: _spWelcome(),
+                          height: 1.2,
+                          shadows: const <Shadow>[
+                            Shadow(
+                              color: Color(0x88000000),
+                              blurRadius: 12,
+                              offset: Offset(0, 2),
                             ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(4)),
                       AppText(
                         'Tea Garden',
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.displaySmall
-                            ?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: _spMainTitle(),
-                              height: 1.15,
-                              shadows: const <Shadow>[
-                                Shadow(
-                                  color: Color(0x88000000),
-                                  blurRadius: 14,
-                                  offset: Offset(0, 3),
-                                ),
-                              ],
+                        style:
+                            Theme.of(context).textTheme.displaySmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: _spMainTitle(),
+                          height: 1.15,
+                          shadows: const <Shadow>[
+                            Shadow(
+                              color: Color(0x88000000),
+                              blurRadius: 14,
+                              offset: Offset(0, 3),
                             ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(12)),
                       AppText(
                         'Digital Solution for Tea Garden\nCreches & Health Centers',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.9),
-                          fontSize: _spTagline(),
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
-                        ),
+                              color: Colors.white.withOpacity(0.9),
+                              fontSize: _spTagline(),
+                              fontWeight: FontWeight.w600,
+                              height: 1.4,
+                            ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(46)),
                       _ModuleWelcomeCard(
                         iconPath: 'assets/images/creche.png',
                         title: 'Creche',
                         subtitle: 'Childcare & Nursery',
-                        onTap: () => context.go('/creche'),
+                        onTap: () => context.push('/crecheLogin'),
                       ),
                       SizedBox(height: ResponsiveUtils.h(16)),
                       _ModuleWelcomeCard(
                         iconPath: 'assets/images/health_center.png',
                         title: 'Health',
                         subtitle: 'Medical Services',
-                        onTap: () => context.go('/health'),
+                        onTap: () => context.push('/health'),
                       ),
                       SizedBox(height: ResponsiveUtils.h(8)),
                       InkWell(
@@ -148,7 +148,9 @@ class LandingPage extends StatelessWidget {
                             children: [
                               TextSpan(
                                 text: 'Are not registered? ',
-                                style: Theme.of(context).textTheme.bodySmall
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
                                     ?.copyWith(
                                       color: Colors.white.withOpacity(0.95),
                                       fontSize: _spTagline(),
@@ -158,7 +160,9 @@ class LandingPage extends StatelessWidget {
                               ),
                               TextSpan(
                                 text: 'Register Now',
-                                style: Theme.of(context).textTheme.bodySmall
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
                                     ?.copyWith(
                                       color: Colors.red,
                                       fontSize: _spTagline(),
@@ -178,33 +182,33 @@ class LandingPage extends StatelessWidget {
                         'For any Technical help  (033)24148150 |',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.95),
-                          fontSize: _spFooter(),
-                          fontWeight: FontWeight.w600,
-                          height: 1.35,
-                        ),
+                              color: Colors.white.withOpacity(0.95),
+                              fontSize: _spFooter(),
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
+                            ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(6)),
                       AppText(
                         'Monday to Friday: 10:00 AM to 6:00 PM',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.95),
-                          fontSize: _spFooter(),
-                          fontWeight: FontWeight.w600,
-                          height: 1.35,
-                        ),
+                              color: Colors.white.withOpacity(0.95),
+                              fontSize: _spFooter(),
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
+                            ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(16)),
                       AppText(
                         'By Continuing, you agree to Terms & Conditions',
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.92),
-                          fontSize: _spFooter(),
-                          fontWeight: FontWeight.w600,
-                          height: 1.35,
-                        ),
+                              color: Colors.white.withOpacity(0.92),
+                              fontSize: _spFooter(),
+                              fontWeight: FontWeight.w600,
+                              height: 1.35,
+                            ),
                       ),
                       SizedBox(height: ResponsiveUtils.h(8)),
                     ],
@@ -289,22 +293,22 @@ class _ModuleWelcomeCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: titleSp,
-                        height: 1.2,
-                      ),
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: titleSp,
+                            height: 1.2,
+                          ),
                     ),
                     AppText(
                       subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.white.withOpacity(0.95),
-                        fontWeight: FontWeight.w600,
-                        fontSize: subtitleSp,
-                        height: 1.25,
-                      ),
+                            color: Colors.white.withOpacity(0.95),
+                            fontWeight: FontWeight.w600,
+                            fontSize: subtitleSp,
+                            height: 1.25,
+                          ),
                     ),
                   ],
                 ),

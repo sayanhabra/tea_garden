@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tea_garden_project/features/home/presentation/controllers/home_controller.dart';
+import 'package:tea_garden_project/features/creche/presentation/controllers/creche_home_controller.dart';
 
 class ActivityTile extends StatelessWidget {
   const ActivityTile({super.key, required this.item});
@@ -40,16 +40,16 @@ class ActivityTile extends StatelessWidget {
                 Text(
                   item.title,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF0F172A),
-                  ),
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF0F172A),
+                      ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   item.subtitle,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: const Color(0xFF475569),
-                  ),
+                        color: const Color(0xFF475569),
+                      ),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -63,9 +63,9 @@ class ActivityTile extends StatelessWidget {
                     Text(
                       item.time,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: const Color(0xFF64748B),
-                        fontWeight: FontWeight.w600,
-                      ),
+                            color: const Color(0xFF64748B),
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                   ],
                 ),
@@ -82,9 +82,9 @@ class ActivityTile extends StatelessWidget {
             child: Text(
               palette.label,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: palette.fg,
-                fontWeight: FontWeight.w700,
-              ),
+                    color: palette.fg,
+                    fontWeight: FontWeight.w700,
+                  ),
             ),
           ),
         ],

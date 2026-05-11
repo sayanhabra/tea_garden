@@ -29,8 +29,7 @@ class ApiError implements Exception {
     Failure? failure,
     ProviderContainer? container,
   }) {
-    this.failure =
-        failure ??
+    this.failure = failure ??
         Failure(error: error ?? 'Something went wrong', message: message);
     this.container = container ?? ProviderContainer();
     if (error != null || message != null) {
@@ -168,8 +167,7 @@ class ApiError implements Exception {
     // Extract message from response
     String? responseMessage;
     if (responseData is Map) {
-      responseMessage =
-          responseData['error'] ??
+      responseMessage = responseData['error'] ??
           responseData['message'] ??
           responseData['msg'] ??
           responseData['detail'];
@@ -235,7 +233,7 @@ class ApiError implements Exception {
 
     // Clear auth token
     if (container != null) {
-      await container!.read(authTokenProvider.notifier).clearToken();
+      await container!.read(authTokenProvider.notifier).clearTokens();
     }
 
     // Navigate to login

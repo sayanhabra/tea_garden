@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tea_garden_project/core/shared/widgets/common_error_page.dart';
 import 'package:tea_garden_project/features/auth/presentation/pages/registration_screen.dart';
+import 'package:tea_garden_project/features/creche/presentation/screens/creche_login_screen.dart';
+import 'package:tea_garden_project/features/creche/presentation/screens/student_attendance_screen.dart';
 import 'package:tea_garden_project/features/health_center/presentation/pages/doctor_login_page.dart';
 import 'package:tea_garden_project/features/health_center/presentation/pages/face_setup_page.dart';
 import 'package:tea_garden_project/features/health_center/presentation/pages/health_center_page.dart';
@@ -9,7 +11,7 @@ import 'package:tea_garden_project/features/health_center/presentation/pages/hea
 import 'package:tea_garden_project/features/health_center/presentation/pages/nurse_login_page.dart';
 import 'package:tea_garden_project/features/health_center/presentation/pages/role_dashboard_page.dart';
 import 'package:tea_garden_project/features/health_center/presentation/services/health_session_service.dart';
-import 'package:tea_garden_project/features/home/presentation/pages/home_page.dart';
+import 'package:tea_garden_project/features/creche/presentation/screens/creche_home_page.dart';
 import 'package:tea_garden_project/features/landing/presentation/pages/landing_page.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -40,7 +42,7 @@ class AppRouter {
           path: '/creche',
           name: 'creche',
           builder: (_, __) =>
-              const HomePage(initialModule: 'creche', lockModule: true),
+              const CrecheHomePage(initialModule: 'creche', lockModule: true),
         ),
         GoRoute(
           path: '/health',
@@ -100,6 +102,16 @@ class AppRouter {
           path: '/registration',
           name: 'registration',
           builder: (_, __) => const RegistrationScreen(),
+        ),
+        GoRoute(
+          path: '/crecheLogin',
+          name: 'crecheLogin',
+          builder: (context, state) => const CrecheLoginScreen(),
+        ),
+        GoRoute(
+          path: '/studentAttendence',
+          name: 'studentAttendence',
+          builder: (_, __) => const StudentAttendanceScreen(),
         ),
       ],
     );

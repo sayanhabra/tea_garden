@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tea_garden_project/core/shared/helpers/app_colors.dart';
 
-class BuildTextField extends StatefulWidget {
+// lib/core/shared/widgets/custom_form_fields.dart
+
+class BuildTextField extends StatelessWidget {
   final String label;
   final IconData? icon;
   final String? hint;
@@ -35,6 +37,8 @@ class BuildTextField extends StatefulWidget {
   final double borderRadius;
   final EdgeInsetsGeometry contentPadding;
   final bool isRequired;
+  // Added themeColor
+  final Color themeColor;
 
   const BuildTextField({
     super.key,
@@ -66,168 +70,101 @@ class BuildTextField extends StatefulWidget {
     this.focusedBorderColor,
     this.errorBorderColor,
     this.borderRadius = 10,
-    this.contentPadding = const EdgeInsets.symmetric(
-      horizontal: 16,
-      vertical: 14,
-    ),
+    this.contentPadding =
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     this.isRequired = false,
+    this.themeColor = const Color(0xFF424242), // Default Dark Grey
   });
 
   @override
-  State<BuildTextField> createState() => _BuildTextFieldState();
-}
-
-class _BuildTextFieldState extends State<BuildTextField> {
-  late TextEditingController _controller;
-  late String _errorText;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.initialValue);
-    _errorText = widget.errorText ?? '';
-
-    // Add listener to handle external error text changes
-    _controller.addListener(_onTextChanged);
-  }
-
-  @override
-  void didUpdateWidget(BuildTextField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.errorText != widget.errorText) {
-      setState(() {
-        _errorText = widget.errorText ?? '';
-      });
-    }
-    if (oldWidget.initialValue != widget.initialValue &&
-        widget.initialValue != _controller.text) {
-      _controller.text = widget.initialValue ?? '';
-    }
-  }
-
-  void _onTextChanged() {
-    widget.onChanged(_controller.text);
-    if (_errorText.isNotEmpty) {
-      setState(() {
-        _errorText = '';
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  // Color _getBorderColor(Set<MaterialState> states) {
-  //   if (_errorText.isNotEmpty) {
-  //     return widget.errorBorderColor ?? Colors.red;
-  //   }
-  //   if (states.contains(MaterialState.focused)) {
-  //     return widget.focusedBorderColor ?? AppColors.primaryGreen;
-  //   }
-  //   return widget.borderColor ?? Colors.grey[300]!;
-  // }
-
-  @override
   Widget build(BuildContext context) {
-    // final theme = Theme.of(context);
+    // Determine the border color based on themeColor if not explicitly provided
+    final effectiveBorderColor = borderColor ?? themeColor.withOpacity(0.5);
+    final effectiveFocusColor = focusedBorderColor ?? themeColor;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            if (widget.icon != null) ...[
-              Icon(widget.icon, size: 20, color: AppColors.primaryGreen),
+            if (icon != null) ...[
+              Icon(icon, size: 20, color: themeColor),
               const SizedBox(width: 8),
             ],
             Text(
-              widget.label,
+              label,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
-                color: Colors.grey[800],
+                color: themeColor,
                 fontSize: 14,
               ),
             ),
-            if (widget.isRequired)
+            if (isRequired)
               const Text(
                 ' *',
-                style: TextStyle(
-                  color: Colors.red,
-                  fontWeight: FontWeight.bold,
-                ),
+                style:
+                    TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
               ),
           ],
         ),
         const SizedBox(height: 8),
         TextFormField(
-          controller: _controller,
-          focusNode: widget.focusNode,
-          obscureText: widget.obscureText,
-          readOnly: widget.readOnly,
-          enabled: widget.enabled,
-          keyboardType: widget.keyboardType,
-          textInputAction: widget.textInputAction,
-          maxLines: widget.maxLines,
-          minLines: widget.minLines,
-          maxLength: widget.maxLength,
-          textCapitalization: widget.textCapitalization,
-          inputFormatters: widget.inputFormatters,
-          onTap: widget.onTap,
-          onFieldSubmitted: widget.onSubmitted,
+          initialValue: initialValue,
+          focusNode: focusNode,
+          obscureText: obscureText,
+          readOnly: readOnly,
+          enabled: enabled,
+          style: TextStyle(color: themeColor, fontSize: 14), // Input text color
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          maxLines: maxLines,
+          minLines: minLines,
+          maxLength: maxLength,
+          textCapitalization: textCapitalization,
+          inputFormatters: inputFormatters,
+          onTap: onTap,
+          onFieldSubmitted: onSubmitted,
+          onChanged: onChanged,
           validator: (value) {
-            if (widget.validator != null) {
-              return widget.validator!(value);
-            }
-            if (widget.isRequired && (value == null || value.trim().isEmpty)) {
-              return '${widget.label} is required';
+            if (validator != null) return validator!(value);
+            if (isRequired && (value == null || value.trim().isEmpty)) {
+              return '$label is required';
             }
             return null;
           },
           decoration: InputDecoration(
-            hintText: widget.hint,
-            hintStyle: TextStyle(color: Colors.grey[400], fontSize: 14),
-            errorText: _errorText.isNotEmpty ? _errorText : null,
-            counterText: widget.showCounter ? null : '',
-            filled: widget.fillColor != null,
-            fillColor: widget.fillColor,
-            suffixIcon: widget.suffixIcon,
-            prefixIcon: widget.prefixIcon,
+            hintText: hint,
+            hintStyle:
+                TextStyle(color: themeColor.withOpacity(0.4), fontSize: 14),
+            errorText: errorText,
+            counterStyle: TextStyle(color: themeColor.withOpacity(0.6)),
+            counterText: showCounter ? null : '',
+            filled: fillColor != null,
+            fillColor: fillColor,
+            suffixIcon: suffixIcon,
+            prefixIcon: prefixIcon,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              borderSide: BorderSide(
-                color: widget.borderColor ?? Colors.grey[300]!,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius),
+              borderSide: BorderSide(color: effectiveBorderColor),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              borderSide: BorderSide(
-                color: widget.borderColor ?? Colors.grey[300]!,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius),
+              borderSide: BorderSide(color: effectiveBorderColor),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              borderSide: BorderSide(
-                color: widget.focusedBorderColor ?? AppColors.primaryGreen,
-                width: 2,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius),
+              borderSide: BorderSide(color: effectiveFocusColor, width: 2),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              borderSide: BorderSide(
-                color: widget.errorBorderColor ?? Colors.red,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius),
+              borderSide: BorderSide(color: errorBorderColor ?? Colors.red),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(widget.borderRadius),
-              borderSide: BorderSide(
-                color: widget.errorBorderColor ?? Colors.red,
-                width: 2,
-              ),
+              borderRadius: BorderRadius.circular(borderRadius),
+              borderSide:
+                  BorderSide(color: errorBorderColor ?? Colors.red, width: 2),
             ),
-            contentPadding: widget.contentPadding,
+            contentPadding: contentPadding,
           ),
         ),
       ],

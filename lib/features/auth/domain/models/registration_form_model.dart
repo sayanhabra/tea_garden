@@ -181,7 +181,7 @@ class ProfileFormModel {
   String? get photoError {
     if (!showValidationErrors) return null;
     if (photos.isEmpty) {
-      return 'Please add at least ${minPhotosRequired} photo${minPhotosRequired > 1 ? 's' : ''}';
+      return 'Please add at least $minPhotosRequired photo${minPhotosRequired > 1 ? 's' : ''}';
     }
     if (photos.length < minPhotosRequired) {
       return 'Please add ${minPhotosRequired - photos.length} more photo${(minPhotosRequired - photos.length) > 1 ? 's' : ''}. Minimum ${minPhotosRequired} photos required for ${_getRoleDisplayName()}';

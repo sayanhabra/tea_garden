@@ -1,8 +1,8 @@
-import 'dart:convert';
+// import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
+// import 'package:image_picker/image_picker.dart';
 import 'package:tea_garden_project/core/shared/helpers/app_colors.dart';
 import 'package:tea_garden_project/core/shared/widgets/api_widgets.dart';
 import 'package:tea_garden_project/core/shared/widgets/custom_button.dart';
@@ -23,40 +23,6 @@ class RegistrationScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(profileProvider);
     final notifier = ref.watch(profileProvider.notifier);
-
-    // // Listen for registration completion
-    // ref.listen(profileProvider, (previous, next) {
-    //   // Check if registration just completed
-    //   if (previous?.isSubmitting == true &&
-    //       next.isSubmitting == false &&
-    //       next.isSubmitted == true) {
-    //     if (next.isValid) {
-    //       // Success
-    //       ScaffoldMessenger.of(context).showSnackBar(
-    //         const SnackBar(
-    //           content: Text('Registration Successful!'),
-    //           backgroundColor: Colors.green,
-    //           duration: Duration(seconds: 2),
-    //         ),
-    //       );
-
-    //       // Pop back after delay
-    //       Future.delayed(const Duration(seconds: 1), () {
-    //         if (context.mounted) {
-    //           Navigator.pop(context); // or context.pop() for GoRouter
-    //         }
-    //       });
-    //     } else {
-    //       // Failed - don't pop, stay on form to show errors
-    //       ScaffoldMessenger.of(context).showSnackBar(
-    //         const SnackBar(
-    //           content: Text('Please fix the errors above'),
-    //           backgroundColor: Colors.orange,
-    //         ),
-    //       );
-    //     }
-    //   }
-    // });
 
     return Scaffold(
       appBar: const CustomAppBar(
@@ -192,7 +158,9 @@ class RegistrationScreen extends ConsumerWidget {
                             BuildTextField(
                               label: 'Password',
                               icon: Icons.lock_outline,
-                              errorText: state.passwordError,
+                              errorText: state.showValidationErrors
+                                  ? state.passwordError
+                                  : null,
                               onChanged: notifier.updatePassword,
                               obscureText: true,
                               hint: 'Enter password',
@@ -204,7 +172,9 @@ class RegistrationScreen extends ConsumerWidget {
                             BuildTextField(
                               label: 'Full Name',
                               icon: Icons.badge_outlined,
-                              errorText: state.nurseNameError,
+                              errorText: state.showValidationErrors
+                                  ? state.nurseNameError
+                                  : null,
                               onChanged: notifier.updateName,
                               hint: 'Enter full name',
                               isRequired: true,
@@ -215,7 +185,9 @@ class RegistrationScreen extends ConsumerWidget {
                             BuildTextField(
                               label: 'Mobile Number',
                               icon: Icons.phone_android_outlined,
-                              errorText: state.mobileNoError,
+                              errorText: state.showValidationErrors
+                                  ? state.mobileNoError
+                                  : null,
                               onChanged: notifier.updateMobile,
                               keyboardType: TextInputType.phone,
                               hint: 'Enter 10-digit number',
@@ -231,7 +203,9 @@ class RegistrationScreen extends ConsumerWidget {
                             BuildTextField(
                               label: 'Address',
                               icon: Icons.location_on_outlined,
-                              errorText: state.addressError,
+                              errorText: state.showValidationErrors
+                                  ? state.addressError
+                                  : null,
                               onChanged: notifier.updateAddress,
                               maxLines: 2,
                               hint: 'Enter complete address',
@@ -247,7 +221,9 @@ class RegistrationScreen extends ConsumerWidget {
                             BuildTextField(
                               label: 'Qualification',
                               icon: Icons.school_outlined,
-                              errorText: state.qualificationError,
+                              errorText: state.showValidationErrors
+                                  ? state.qualificationError
+                                  : null,
                               onChanged: notifier.updateQualification,
                               hint: 'Enter educational qualification',
                               isRequired: true,
@@ -345,9 +321,6 @@ class RegistrationScreen extends ConsumerWidget {
     }
   }
 }
-
-// Keep your existing widget classes (TeaGardenListWidget,
-// SelectTeaGardenFirstWarningWidget, HealthCareListWidget, CrecheListWidget)
 
 class TeaGardenListWidget extends ConsumerWidget {
   const TeaGardenListWidget({

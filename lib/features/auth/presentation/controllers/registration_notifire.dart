@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+// import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tea_garden_project/core/network/api_service.dart';
 import 'package:tea_garden_project/core/shared/widgets/toast.dart';
@@ -286,62 +286,6 @@ class ProfileNotifier extends StateNotifier<ProfileFormModel> {
     }
   }
 
-// Update submit method to include multiple photos
-  // Future<void> submit() async {
-  //   // Mark all fields as touched to show validation errors
-  //   state = state.markAllTouched();
-
-  //   if (!state.isValid) {
-  //     debugPrint('Form validation failed');
-  //     debugPrint('Role: ${state.role}');
-  //     debugPrint('HealthCenterId: ${state.healthCenterId}');
-  //     debugPrint('CrecheId: ${state.crecheId}');
-  //     debugPrint('Photos count: ${state.photos.length}');
-  //     debugPrint('Required photos: ${state.minPhotosRequired}');
-  //     return;
-  //   }
-
-  //   // Set submitting state
-  //   state = state.copyWith(isSubmitting: true, isSubmitted: true);
-
-  //   try {
-  //     // Prepare the data for API submission
-  //     final data = {
-  //       "username": state.username,
-  //       "password": state.password,
-  //       "nurse_name": state.nurseName,
-  //       "mobile_no": state.mobileNo,
-  //       "address": state.address,
-  //       "role": state.role?.toString().split('.').last,
-  //       "health_center_id": state.healthCenterId,
-  //       "creche_id": state.crecheId,
-  //       "tea_garden_id": state.teaGardenId,
-  //       "qualification": state.qualification,
-  //       "photos": state.photos, // Send all photos
-  //     };
-
-  //     debugPrint("Submitting registration form...");
-  //     debugPrint("Username: ${state.username}");
-  //     debugPrint("Role: ${state.role}");
-  //     debugPrint("Tea Garden ID: ${state.teaGardenId}");
-  //     debugPrint("Health Center ID: ${state.healthCenterId}");
-  //     debugPrint("Creche ID: ${state.crecheId}");
-  //     debugPrint("Photos count: ${state.photos.length}");
-
-  //     // TODO: Make actual API call
-  //     // final response = await ref.read(apiServiceProvider).registerUser(data);
-
-  //     // After successful submission, navigate to login screen
-  //     // Show success message
-  //     // Reset form if needed
-  //   } catch (e) {
-  //     debugPrint("Error submitting form: $e");
-  //     // Handle error here
-  //   } finally {
-  //     state = state.copyWith(isSubmitting: false);
-  //   }
-  // }
-
   Future<void> submit(BuildContext? context) async {
     // Mark all fields as touched to show validation errors
     state = state.markAllTouched();
@@ -456,11 +400,11 @@ class ProfileNotifier extends StateNotifier<ProfileFormModel> {
           );
 
           // Navigate to login screen
-          Future.delayed(const Duration(seconds: 1), () {
-            if (context.mounted) {
-              Navigator.pop(context);
-            }
-          });
+          // Future.delayed(const Duration(seconds: 1), () {
+          if (context.mounted) {
+            Navigator.pop(context);
+          }
+          // });
         }
       } else {
         throw Exception(
